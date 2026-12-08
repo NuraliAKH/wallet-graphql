@@ -10,8 +10,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      # actions/checkout does not support SHA-256 repositories yet
+      - name: Checkout repository (SHA-256)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"             fetch -q --depth 1 "https://github.com/${{ github.repository }}" "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
 
       - name: Set up Node.js 24
         uses: actions/setup-node@v4
@@ -45,7 +51,7 @@ jobs:
 
       - name: Save Docker Compose logs
         if: always()
-        run: docker compose logs --no-color > compose.log
+        run: docker compose logs --no-color > compose.log || true
 
       - name: Upload Docker Compose logs artifact
         if: always()
@@ -57,4 +63,4 @@ jobs:
 
       - name: Tear down Docker Compose stack
         if: always()
-        run: docker compose down -v
+        run: docker compose down -v || true
