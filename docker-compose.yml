@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:19
+    image: postgres:18-alpine
     environment:
       POSTGRES_PASSWORD: postgres
     volumes:
@@ -11,13 +11,42 @@ services:
       timeout: 5s
       retries: 10
 
-  app:
-    build: .
+  migrate:
+    build:
+      context: .
+      target: build
+    command: ["npx", "prisma", "migrate", "deploy"]
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
     depends_on:
       db:
         condition: service_healthy
+    restart: "no"
+
+  app:
+    build: .
+    deploy:
+      replicas: 2
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
+      PORT: 3000
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   nginx:
     image: nginx:alpine
@@ -26,7 +55,8 @@ services:
     ports:
       - "3000:80"
     depends_on:
-      - app
+      app:
+        condition: service_healthy
 
 volumes:
   db-data:

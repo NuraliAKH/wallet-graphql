@@ -1,0 +1,186 @@
+{
+  "Alice": {
+    "accounts": [
+      {
+        "id": 101,
+        "currency": "USD",
+        "balance": "5723.68",
+        "available": "5423.68"
+      },
+      {
+        "id": 102,
+        "currency": "USD",
+        "balance": "501.23",
+        "available": "301.23"
+      },
+      {
+        "id": 103,
+        "currency": "EUR",
+        "balance": "972.62",
+        "available": "972.62"
+      },
+      {
+        "id": 104,
+        "currency": "GBP",
+        "balance": "0.00",
+        "available": "0.00"
+      }
+    ],
+    "monthlyStats": [
+      {
+        "month": "2025-12",
+        "currency": "USD",
+        "income": "2500.10",
+        "expense": "0.00",
+        "count": 1
+      },
+      {
+        "month": "2026-01",
+        "currency": "USD",
+        "income": "2500.40",
+        "expense": "215.66",
+        "count": 7
+      },
+      {
+        "month": "2026-02",
+        "currency": "EUR",
+        "income": "1012.00",
+        "expense": "59.97",
+        "count": 4
+      },
+      {
+        "month": "2026-02",
+        "currency": "USD",
+        "income": "76.78",
+        "expense": "1062.34",
+        "count": 10
+      },
+      {
+        "month": "2026-03",
+        "currency": "EUR",
+        "income": "0.70",
+        "expense": "-19.89",
+        "count": 3
+      },
+      {
+        "month": "2026-03",
+        "currency": "USD",
+        "income": "2500.10",
+        "expense": "64.50",
+        "count": 2
+      },
+      {
+        "month": "2026-12",
+        "currency": "USD",
+        "income": "0.00",
+        "expense": "9.97",
+        "count": 1
+      }
+    ]
+  },
+  "Bob": {
+    "accounts": [
+      {
+        "id": 201,
+        "currency": "USD",
+        "balance": "620.57",
+        "available": "560.57"
+      },
+      {
+        "id": 202,
+        "currency": "EUR",
+        "balance": "309.40",
+        "available": "309.40"
+      },
+      {
+        "id": 203,
+        "currency": "EUR",
+        "balance": "150.00",
+        "available": "116.67"
+      }
+    ],
+    "monthlyStats": [
+      {
+        "month": "2026-01",
+        "currency": "USD",
+        "income": "1800.00",
+        "expense": "250.00",
+        "count": 2
+      },
+      {
+        "month": "2026-02",
+        "currency": "EUR",
+        "income": "460.00",
+        "expense": "0.00",
+        "count": 1
+      },
+      {
+        "month": "2026-02",
+        "currency": "USD",
+        "income": "125.00",
+        "expense": "575.25",
+        "count": 3
+      },
+      {
+        "month": "2026-03",
+        "currency": "EUR",
+        "income": "0.10",
+        "expense": "0.70",
+        "count": 2
+      },
+      {
+        "month": "2026-03",
+        "currency": "USD",
+        "income": "10.00",
+        "expense": "489.18",
+        "count": 6
+      },
+      {
+        "month": "2026-04",
+        "currency": "USD",
+        "income": "0.00",
+        "expense": "0.00",
+        "count": 2
+      }
+    ]
+  },
+  "Charlie": {
+    "accounts": [
+      {
+        "id": 301,
+        "currency": "USD",
+        "balance": "1047.23",
+        "available": "1047.23"
+      },
+      {
+        "id": 302,
+        "currency": "GBP",
+        "balance": "0.00",
+        "available": "0.00"
+      }
+    ],
+    "monthlyStats": [
+      {
+        "month": "2026-01",
+        "currency": "USD",
+        "income": "1250.00",
+        "expense": "77.77",
+        "count": 3
+      },
+      {
+        "month": "2026-02",
+        "currency": "USD",
+        "income": "0.00",
+        "expense": "245.00",
+        "count": 2
+      },
+      {
+        "month": "2026-03",
+        "currency": "USD",
+        "income": "0.00",
+        "expense": "-120.00",
+        "count": 1
+      }
+    ]
+  }
+}
